@@ -1,0 +1,833 @@
+@import "tailwindcss";
+@import "./styles/insurance-intake.css";
+
+/* -------------------------------------------------------------------------
+   Changes Wellness design tokens
+   Taken from the live site's Elementor kit (colors, type scale, radii).
+   ---------------------------------------------------------------------- */
+@theme static {
+  --color-brown: #795f58;
+  --color-brown-deep: #5c4640;
+  --color-brown-ink: #2e211d;
+  --color-cream: #fbf6ef;
+  --color-sand: #faf3e9;
+  --color-mist: #f5f5f5;
+  --color-line: #d8d5d5;
+  --color-amber: #9d6317;
+  --color-sage: #587970;
+  --color-clay: #c8744a;
+  --color-clay-deep: #b0623c;
+  --color-ink: #1f1610;
+
+  --font-display: "EB Garamond", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "Italiana", "EB Garamond", Georgia, serif;
+
+  /* Slow, soft easings. "breath" is symmetrical, like an inhale and exhale. */
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-breath: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-brown);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(121 95 88 / 0.2);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Page container: 1366px content + 24px gutters, as on the live site. */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1414px;
+    padding-inline: 24px;
+  }
+
+  /* ---------- Type ---------- */
+  .t-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .t-hero {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 1.6rem + 4.9vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem);
+    line-height: 1.14;
+    letter-spacing: 0.02em;
+  }
+
+  .t-h2-sm {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.5rem + 1.7vw, 2.75rem);
+    line-height: 1.14;
+    letter-spacing: 0.02em;
+  }
+
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  .t-h3-lg {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- Buttons & links ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background-color: var(--color-brown);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+    transition:
+      background-color 0.7s var(--ease-calm),
+      color 0.7s var(--ease-calm),
+      box-shadow 0.9s var(--ease-calm);
+  }
+
+  .btn:hover {
+    background-color: var(--color-brown-deep);
+    box-shadow: 0 18px 40px -22px rgb(92 70 64 / 0.6);
+  }
+
+  .btn:focus-visible {
+    outline-color: var(--color-amber);
+  }
+
+  /* All calling CTAs share the same terracotta accent. */
+  .btn-clay {
+    background-color: var(--color-clay);
+    color: var(--color-ink);
+  }
+
+  .btn-clay:hover {
+    background-color: var(--color-clay-deep);
+    color: #fff;
+    box-shadow: 0 18px 44px -22px rgb(157 83 47 / 0.7);
+  }
+
+  @media (max-width: 400px) {
+    .btn {
+      padding-inline: 18px;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+    }
+  }
+
+  /* Labels stay on one line wherever there is room for them. */
+  @media (min-width: 640px) {
+    .btn,
+    .link-line {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  /* The site's signature CTA: uppercase text on a hairline. */
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 7px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Invisible padding so the slim link is still a comfortable 48px tap target. */
+  .link-line::before {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+
+  .link-line::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform-origin: left center;
+  }
+
+  .link-line:hover::after {
+    animation: line-redraw 1.1s var(--ease-calm);
+  }
+
+  .nudge {
+    transition: transform 0.8s var(--ease-calm);
+  }
+
+  .btn:hover .nudge,
+  .link-line:hover .nudge {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  .link-inline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.6s var(--ease-calm);
+  }
+
+  .link-inline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid currentColor;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+  }
+
+  /* ---------- Scroll reveals: soft focus-in ---------- */
+  .reveal,
+  .reveal-in {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(5px);
+    transition:
+      opacity 1.2s var(--ease-calm) var(--d, 0ms),
+      transform 1.3s var(--ease-calm) var(--d, 0ms),
+      filter 1.2s var(--ease-calm) var(--d, 0ms);
+  }
+
+  .reveal.is-in,
+  .is-in .reveal-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* Headline lines rise from behind a mask. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    margin-block: -0.06em -0.16em;
+    padding-block: 0.06em 0.16em;
+  }
+
+  .line-mask > span {
+    display: block;
+    text-wrap: balance;
+    transform: translate3d(0, 112%, 0);
+    transition: transform 1.6s var(--ease-calm) var(--d, 0ms);
+  }
+
+  .is-in .line-mask > span {
+    transform: none;
+  }
+
+  /* Hairlines draw themselves in. */
+  .rule {
+    display: block;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.9s var(--ease-calm) var(--d, 0ms);
+  }
+
+  .is-in .rule {
+    transform: scaleX(1);
+  }
+
+  /* Photographs unroll downward and settle. */
+  .img-reveal .img-clip {
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.7s var(--ease-calm) var(--d, 0ms);
+  }
+
+  .img-reveal.is-in .img-clip {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .img-reveal .img-clip > img {
+    transform: scale(1.14);
+    transition: transform 2.6s var(--ease-calm) var(--d, 0ms);
+  }
+
+  .img-reveal.is-in .img-clip > img {
+    transform: scale(1);
+  }
+
+  .img-reveal.is-in .img-clip:hover > img,
+  .img-reveal.is-in .img-clip:focus-visible > img {
+    transform: scale(1.045);
+    transition-delay: 0ms;
+  }
+
+  /* Gallery tile caption: hidden at rest, rises softly into view on hover or keyboard focus. */
+  .gallery-tile-veil {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 55%;
+    background: linear-gradient(to top, rgb(32 22 19 / 0.85) 0%, rgb(32 22 19 / 0.42) 55%, transparent 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease-calm);
+  }
+
+  .gallery-tile-caption {
+    position: absolute;
+    inset-inline: 20px;
+    bottom: 20px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 8px, 0);
+    transition:
+      opacity 0.7s var(--ease-calm),
+      transform 0.7s var(--ease-calm);
+  }
+
+  @media (min-width: 768px) {
+    .gallery-tile-caption {
+      inset-inline: 24px;
+      bottom: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-tile-caption {
+      font-size: 24px;
+    }
+  }
+
+  .gallery-tile:hover .gallery-tile-veil,
+  .gallery-tile:focus-visible .gallery-tile-veil {
+    opacity: 1;
+  }
+
+  .gallery-tile:hover .gallery-tile-caption,
+  .gallery-tile:focus-visible .gallery-tile-caption {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Check marks are drawn, not popped. Paths need pathLength="1". */
+  .draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.2s var(--ease-calm) var(--d, 0ms);
+  }
+
+  .is-in .draw path {
+    stroke-dashoffset: 0;
+  }
+
+  /* ---------- Accordion ---------- */
+  .acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.75s var(--ease-calm),
+      opacity 0.75s var(--ease-calm);
+  }
+
+  .acc-panel > div {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.75s;
+  }
+
+  .acc-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .acc-panel[data-open="true"] > div {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  .gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: rgb(36 27 23 / 0.96);
+    color: var(--color-cream);
+  }
+
+  .gallery-lightbox::backdrop {
+    background: rgb(20 16 13 / 0.5);
+    backdrop-filter: blur(8px);
+  }
+
+  .gallery-lightbox[open] {
+    animation: gallery-open 0.4s var(--ease-calm) both;
+  }
+
+  .gallery-lightbox-layout {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 20px 16px;
+    height: 100%;
+    padding: 68px 24px 24px;
+    pointer-events: none;
+  }
+
+  .gallery-lightbox-control {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgb(251 246 239 / 0.8);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: color 0.4s var(--ease-calm), transform 0.6s var(--ease-calm);
+  }
+
+  .gallery-lightbox-control:hover {
+    color: #fff;
+  }
+
+  .gallery-lightbox-close {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    right: 16px;
+  }
+
+  .gallery-lightbox-previous {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .gallery-lightbox-next {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .gallery-lightbox-previous:hover {
+    transform: translateX(-3px);
+  }
+
+  .gallery-lightbox-next:hover {
+    transform: translateX(3px);
+  }
+
+  .gallery-lightbox-stage {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .gallery-lightbox-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 1400px);
+    max-height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: auto;
+    touch-action: pan-y pinch-zoom;
+    animation: gallery-image-in 0.55s var(--ease-calm) both;
+  }
+
+  .gallery-lightbox-caption {
+    flex-shrink: 0;
+    max-width: 100%;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: auto;
+    animation: gallery-image-in 0.55s var(--ease-calm) both;
+  }
+
+  .gallery-lightbox-thumbnails {
+    position: relative;
+    display: flex;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    align-self: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 5px;
+    overflow-x: auto;
+    pointer-events: auto;
+  }
+
+  .gallery-lightbox-thumbnail {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 52px;
+    padding: 0 0 4px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    opacity: 0.45;
+    cursor: pointer;
+    transition: opacity 0.5s var(--ease-calm), border-color 0.5s var(--ease-calm);
+  }
+
+  .gallery-lightbox-thumbnail:hover,
+  .gallery-lightbox-thumbnail[aria-current="true"] {
+    opacity: 1;
+  }
+
+  .gallery-lightbox-thumbnail[aria-current="true"] {
+    border-bottom-color: currentColor;
+  }
+
+  .gallery-lightbox-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 639px) {
+    .gallery-lightbox-layout {
+      gap: 16px 8px;
+      padding: 64px 12px max(18px, env(safe-area-inset-bottom));
+    }
+
+    .gallery-lightbox-stage {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-lightbox-previous,
+    .gallery-lightbox-next {
+      grid-row: 2;
+    }
+
+    .gallery-lightbox-thumbnail {
+      width: 44px;
+      height: 40px;
+    }
+  }
+
+  /* ---------- Section surfaces ---------- */
+  .hero-veil {
+    background:
+      linear-gradient(180deg, rgb(34 24 20 / 0.55) 0%, rgb(34 24 20 / 0) 22%, rgb(34 24 20 / 0) 58%, rgb(34 24 20 / 0.6) 100%),
+      linear-gradient(90deg, rgb(34 24 20 / 0.78) 0%, rgb(34 24 20 / 0.6) 50%, rgb(34 24 20 / 0.16) 100%);
+  }
+
+  @media (max-width: 767px) {
+    .hero-veil {
+      background:
+        linear-gradient(180deg, rgb(34 24 20 / 0.5) 0%, rgb(34 24 20 / 0) 22%, rgb(34 24 20 / 0) 60%, rgb(34 24 20 / 0.6) 100%),
+        linear-gradient(0deg, rgb(34 24 20 / 0.68), rgb(34 24 20 / 0.68));
+    }
+  }
+
+  .steps-veil {
+    background:
+      linear-gradient(90deg, rgb(74 56 50 / 0.5) 0%, rgb(74 56 50 / 0) 75%),
+      linear-gradient(0deg, rgb(92 70 64 / 0.82), rgb(92 70 64 / 0.82));
+  }
+
+  .fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+
+  /* Insurer logos: the site's quiet monochrome, warming to color on hover. */
+  .ins-logo {
+    width: auto;
+    max-width: none;
+    filter: grayscale(1) contrast(0.55);
+    mix-blend-mode: multiply;
+    transition: filter 1s var(--ease-calm);
+  }
+
+  .ins-logo-live:hover {
+    filter: grayscale(0) contrast(1);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Ambient motion. Everything is slow, transform/opacity only, and paced
+   around a resting breath (roughly 4s in, 6s out).
+   ---------------------------------------------------------------------- */
+@keyframes breathe-zoom {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.11);
+  }
+}
+
+@keyframes light-drift {
+  0%,
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.28);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes flow-down {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  62%,
+  100% {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes line-redraw {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+  46% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.anim-breathe-zoom {
+  animation: breathe-zoom 28s var(--ease-breath) infinite alternate;
+}
+
+.anim-light-drift {
+  animation: light-drift 24s var(--ease-breath) infinite;
+  animation-delay: var(--fd, 0s);
+}
+
+.anim-ripple {
+  animation: ripple 16s linear infinite;
+  animation-delay: var(--fd, 0s);
+}
+
+.anim-float {
+  animation: float-soft 9s var(--ease-breath) infinite;
+  animation-delay: var(--fd, 0s);
+}
+
+.anim-flow {
+  animation: flow-down 6s var(--ease-breath) infinite;
+  animation-delay: var(--fd, 0s);
+}
+
+.marquee {
+  animation: marquee 70s linear infinite;
+}
+
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-open {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gallery-image-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Visitors who ask for less motion get a still, fully visible page. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal,
+  .reveal-in,
+  .line-mask > span,
+  .rule,
+  .img-reveal .img-clip,
+  .img-reveal .img-clip > img {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .draw path {
+    stroke-dashoffset: 0;
+  }
+
+  .anim-ripple,
+  .anim-flow {
+    display: none;
+  }
+
+  .marquee-wrap {
+    overflow-x: auto;
+  }
+}
