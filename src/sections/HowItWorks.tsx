@@ -81,7 +81,7 @@ export function HowItWorks() {
         </ol>
 
         <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <a href={PHONE_HREF} className="btn btn-clay w-full sm:w-auto">
+          <a href={PHONE_HREF} className="btn w-full sm:w-auto">
             <PhoneIcon />
             {cta.admissions}
           </a>

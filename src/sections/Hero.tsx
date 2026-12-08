@@ -67,7 +67,7 @@ export function Hero({ children }: { children: ReactNode }) {
           </p>
 
           <div className="admissions-actions reveal-in" style={delay(650)}>
-            <a href={PHONE_HREF} className="btn btn-clay w-full sm:w-auto">
+            <a href={PHONE_HREF} className="btn w-full sm:w-auto">
               <PhoneIcon />
               {cta.call}
             </a>

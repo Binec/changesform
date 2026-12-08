@@ -59,7 +59,7 @@ export function Approach() {
         </ul>
 
         <Reveal className="mt-12 flex justify-center md:mt-14">
-          <a href={PHONE_HREF} className="btn btn-clay w-full sm:w-auto">
+          <a href={PHONE_HREF} className="btn w-full sm:w-auto">
             <PhoneIcon />
             {cta.plan}
           </a>

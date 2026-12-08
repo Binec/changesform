@@ -58,7 +58,7 @@ export function Insurance() {
             <RichText text={insurance.note} links={[{ match: "call us", href: PHONE_HREF }]} />
           </Reveal>
           <Reveal delay={150} className="flex flex-col items-start gap-x-9 gap-y-6 sm:flex-row sm:items-center">
-            <a href={PHONE_HREF} className="btn btn-clay w-full sm:w-auto">
+            <a href={PHONE_HREF} className="btn w-full sm:w-auto">
               <PhoneIcon />
               {cta.call}
             </a>

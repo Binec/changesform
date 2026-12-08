@@ -364,8 +364,8 @@
       gap: 9px;
       padding: 12px 14px;
       border-radius: 7px;
-      background: var(--color-clay);
-      color: var(--color-ink);
+      background: var(--color-brown);
+      color: #fff;
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.025em;
@@ -373,7 +373,7 @@
     }
 
     .admission-header .header-call:hover {
-      background: var(--color-clay-deep);
+      background: var(--color-brown-deep);
       color: #fff;
     }
   }
